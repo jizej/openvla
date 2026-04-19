@@ -190,7 +190,8 @@ def eval(cfg: EvalConfig) -> None:
         img = cv2.flip(img, 0).astype(np.uint8)
         print(f"Step {i}")
         action = requests.post(
-            "http://0.0.0.0:7999/act",
+        #    "http://0.0.0.0:7999/act",
+            "http://0.0.0.0:8000/act",
             json={"image": img, "instruction": task_generator.instruction}
         ).json()
         action = np.array(action, dtype=np.float64, copy=True)

@@ -161,7 +161,7 @@ class EvalConfig:
     output_dir: Path = Path("eval_output")                               # Path to directory to store model output
     
     # eval config
-    num_times: int = 50
+    num_times: int = 500
 
 
 @draccus.wrap()
@@ -199,13 +199,13 @@ def eval(cfg: EvalConfig) -> None:
         print(f"Waypoint 1 Action: {waypoint_1_action}")
 
         waypoint_2_action = requests.post(
-            "http://0.0.0.0:8000/act",
+            "http://0.0.0.0:8001/act", #8000
             json={"image": img.copy(), "instruction": task_generator.instruction, "predict_mode": "grasp"}
         ).json()
         print(f"Waypoint 2 Action: {waypoint_2_action}")
 
         waypoint_3_action = requests.post(
-            "http://0.0.0.0:8000/act",
+            "http://0.0.0.0:8002/act", #8000
             json={"image": img.copy(), "instruction": task_generator.instruction, "predict_mode": "release"}
         ).json()
         print(f"Waypoint 3 Action: {waypoint_3_action}")

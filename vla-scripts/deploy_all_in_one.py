@@ -239,21 +239,21 @@ class DeployConfig:
     # openvla_path: Union[str, Path] = "checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251211_0203"
     # stats_path: Union[str, Path] = "checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251211_0203"
     
-    # openvla_path = "checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251212_0455"
-    # stats_path = "checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251212_0455"
+    #openvla_path = "/data_nvme/checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251212_0455"
+    #stats_path = "/data_nvme/checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251212_0455"
 
-    openvla_path = "checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+release+251213_1412"
+    openvla_path = "/data_nvme/checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+release+251213_1412"
     stats_path = openvla_path
     # openvla_path: Union[str, Path] = "openvla/openvla-7b"
 
     predict_waypoint: int = -1                                        # -1: predict action, 0: predict pregrasp, 1: predict grasp, 2: predict release
-    openvla_path_trajectory = "checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251212_0455"
+    openvla_path_trajectory = "/data_nvme/checkpoints/openvla-7b+my_cereal_task_trajectories+b20+lr-0.0005+lora-r32+dropout-0.0+251212_0455"
     stats_path_trajectory = openvla_path_trajectory
-    openvla_path_pregrasp = "checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+pregrasp+251212_1505"
+    openvla_path_pregrasp = "/data_nvme/checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+pregrasp+251212_1505"
     stats_path_pregrasp = openvla_path_pregrasp
-    openvla_path_grasp = "checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+grasp+251212_1522"
+    openvla_path_grasp = "/data_nvme/checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+grasp+251212_1522"
     stats_path_grasp = openvla_path_grasp
-    openvla_path_release = "checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+release+251212_1547"
+    openvla_path_release = "/data_nvme/checkpoints/openvla-7b+cereal+b20+lr-0.0005+lora-r32+dropout-0.0+release+251212_1547"
     stats_path_release = openvla_path_release
 
     # Server Configuration
@@ -265,9 +265,10 @@ class DeployConfig:
 
 @draccus.wrap()
 def deploy(cfg: DeployConfig) -> None:
-    server = OpenVLAServer(cfg.openvla_path, cfg.stats_path, attn_implementation="flash_attention_2", cfg=cfg)
+    #server = OpenVLAServer(cfg.openvla_path, cfg.stats_path, attn_implementation="flash_attention_2", cfg=cfg)
+    server = OpenVLAServer(cfg.openvla_path, cfg.stats_path, attn_implementation="sdpa", cfg=cfg)
     # change port 
-    # cfg.port += cfg.predict_waypoint
+    cfg.port += cfg.predict_waypoint
     server.run(cfg.host, cfg.port)
 
 
